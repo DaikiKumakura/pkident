@@ -221,7 +221,7 @@ Details are in [`validation/`](https://github.com/DaikiKumakura/pkident/tree/mas
 
 ## Citation
 
-Kumakura, D. (2026). *pkident: Structural and Practical Identifiability for Pharmacokinetic and Pharmacodynamic Models* [Software]. [DOI: 10.5281/zenodo.24210471](https://doi.org/10.5281/zenodo.24210471).
+Kumakura, D. (2026). *pkident: Structural and practical identifiability for pharmacokinetic and pharmacodynamic models* [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.24210471](https://doi.org/10.5281/zenodo.24210471)
 
 Citation metadata: [CITATION.cff](CITATION.cff).
 
