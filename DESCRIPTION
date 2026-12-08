@@ -19,15 +19,15 @@ Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3
 Depends: R (>= 4.1.0)
 Imports:
-    rxode2,
+    rxode2 (>= 5.1.8),
     stats,
-    symengine,
+    symengine (>= 0.2.13),
     tibble,
     utils
 Suggests:
     knitr,
-    nlmixr2est,
-    nlmixr2extra,
+    nlmixr2est (>= 7.1.0),
+    nlmixr2extra (>= 5.2.1),
     rmarkdown,
     testthat (>= 3.0.0)
 VignetteBuilder: knitr

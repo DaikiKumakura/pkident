@@ -1,3 +1,9 @@
+# pkident (development version)
+
+* Minimum versions are now declared for rxode2 (5.1.8), symengine (0.2.13),
+  nlmixr2est (7.1.0) and nlmixr2extra (5.2.1), the versions the package is
+  tested with.
+
 # pkident 0.1.0
 
 First release. Decisions are local and are stated as such in every result.
