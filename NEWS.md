@@ -1,5 +1,10 @@
 # pkident (development version)
 
+* New `population_identifiability()`: expected RSEs of fixed effects,
+  between-subject variances (log-normal BSV) and residual variances for a
+  population design, from the first-order (FO) block-diagonal population
+  Fisher information. Checked against the closed-form result and against
+  repeated FOCEi estimation in nlmixr2 (`validation/population-fim.md`).
 * Minimum versions are now declared for rxode2 (5.1.8), symengine (0.2.13),
   nlmixr2est (7.1.0) and nlmixr2extra (5.2.1), the versions the package is
   tested with.

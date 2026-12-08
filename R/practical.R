@@ -150,9 +150,8 @@ check_values <- function(m, values) {
   values
 }
 
-# Expected Fisher information of one individual (natural parameter scale).
-fisher_information <- function(m, design, values, error, inputs, events, rtol, atol) {
-  theta <- m$parameters
+# Validated design, residual errors and output sensitivities at the sampling times.
+design_solution <- function(m, design, values, error, inputs, events, rtol, atol) {
   outs <- names(m$outputs)
   if (is.numeric(design)) design <- stats::setNames(rep(list(design), length(outs)), outs)
   if (!is.list(design) || is.null(names(design)) || length(setdiff(names(design), outs))) {
@@ -190,7 +189,17 @@ fisher_information <- function(m, design, values, error, inputs, events, rtol, a
   model <- compile_sensitivity_model(m, input_lines)
   osf <- output_sensitivity_function(m)
   sol <- solve_output_sensitivities(m, model, osf, values, times, input_values, rtol, atol, events = ev)
+  list(sol = sol, times = times, design = design, error = error)
+}
 
+# Expected Fisher information of one individual (natural parameter scale).
+fisher_information <- function(m, design, values, error, inputs, events, rtol, atol) {
+  ds <- design_solution(m, design, values, error, inputs, events, rtol, atol)
+  sol <- ds$sol
+  times <- ds$times
+  design <- ds$design
+  error <- ds$error
+  theta <- m$parameters
   np <- length(theta)
   fim <- matrix(0, np, np, dimnames = list(theta, theta))
   n_obs <- 0L

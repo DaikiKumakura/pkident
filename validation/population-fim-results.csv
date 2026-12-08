@@ -1,0 +1,17 @@
+"scenario","label","n","parameter","expected_rse","empirical_rse","ratio","mean_bias_percent","converged","reps"
+"A3_n50","One-compartment oral, 50 individuals, BSV 30% on CL, V, ka",50,"CL",4.3,4.41,1.024,0.49,200,200
+"A3_n50","One-compartment oral, 50 individuals, BSV 30% on CL, V, ka",50,"V",4.39,4.36,0.992,0.61,200,200
+"A3_n50","One-compartment oral, 50 individuals, BSV 30% on CL, V, ka",50,"ka",4.66,4.63,0.996,0.06,200,200
+"A3_n50","One-compartment oral, 50 individuals, BSV 30% on CL, V, ka",50,"omega2(CL)",20.57,18.59,0.904,-5.24,200,200
+"A3_n50","One-compartment oral, 50 individuals, BSV 30% on CL, V, ka",50,"omega2(V)",21.3,19.25,0.904,-2.88,200,200
+"A3_n50","One-compartment oral, 50 individuals, BSV 30% on CL, V, ka",50,"omega2(ka)",24.01,26.39,1.099,-1.51,200,200
+"A3_n50","One-compartment oral, 50 individuals, BSV 30% on CL, V, ka",50,"sigma2_add(cp)",138.65,52.14,0.376,-4.29,200,200
+"A3_n50","One-compartment oral, 50 individuals, BSV 30% on CL, V, ka",50,"sigma2_prop(cp)",14.11,11.54,0.817,-0.29,200,200
+"A3_n20","Same with 20 individuals",20,"CL",6.8,7.3,1.073,0.7,200,200
+"A3_n20","Same with 20 individuals",20,"V",6.95,7.18,1.033,-0.11,200,200
+"A3_n20","Same with 20 individuals",20,"ka",7.36,6.81,0.925,0.24,200,200
+"A3_n20","Same with 20 individuals",20,"omega2(CL)",32.52,30.53,0.939,-5.9,200,200
+"A3_n20","Same with 20 individuals",20,"omega2(V)",33.69,33.63,0.998,-6.41,200,200
+"A3_n20","Same with 20 individuals",20,"omega2(ka)",37.96,40.62,1.07,-1.76,200,200
+"A3_n20","Same with 20 individuals",20,"sigma2_add(cp)",219.23,97.89,0.447,7.63,200,200
+"A3_n20","Same with 20 individuals",20,"sigma2_prop(cp)",22.31,17.89,0.802,-0.31,200,200

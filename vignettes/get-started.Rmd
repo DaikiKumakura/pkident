@@ -179,7 +179,43 @@ Twelve individuals with the early design (`early_3_x12`) bring the RSE of `CL` f
 with eight samples reaches 4.7%. When the design lacks late samples, more subjects do not replace them. No
 design is optimised: you supply the candidates and pkident reports each.
 
-## 6. Where to go next
+## 6. A population study: can it determine the variability?
+
+In a population study you also want to know whether the design can estimate the between-subject variability
+(BSV) of each parameter. `population_identifiability()` takes the BSV variances you expect (`omega`, the
+variance of `eta` with `theta_i = theta * exp(eta_i)`; 0.09 is about 30% CV) and the number of individuals, and
+returns the expected RSE of the fixed effects, the BSV variances and the residual variances from the
+population Fisher information (first-order approximation, as in PopED):
+
+```{r}
+omega <- c(CL = 0.09, V = 0.09, ka = 0.09)
+population_identifiability(a3, design = c(0.5, 1, 2, 4, 6, 8, 12, 24), values = values,
+                           omega = omega, error = error, n = 40)
+```
+
+```text
+<pkident population practical identifiability>
+Expected population Fisher information (FO, block-diagonal) for 40 individuals, 8 observations each; LOCAL approximation.
+Residual variances estimated.
+Condition number (log scale): 1300
+  CL                 RSE      4.8%  identifiable
+  V                  RSE      4.9%  identifiable
+  ka                 RSE      5.3%  identifiable
+  omega2(CL)         RSE     22.9%  identifiable
+  omega2(V)          RSE     23.5%  identifiable
+  omega2(ka)         RSE     27.7%  identifiable
+  sigma2_add(cp)     RSE    172.7%  unresolved
+  sigma2_prop(cp)    RSE     14.1%  identifiable
+Note: some RSEs exceed 30%; the linear approximation is unreliable for them.
+```
+
+With eight samples from each of 40 individuals every BSV is determined; only the additive residual
+component is not (the concentrations are mostly well above 0.05, where proportional error dominates). With
+three samples per individual (`design = c(1, 4, 12)`) the typical values stay at 5-7% RSE but the BSV of `CL`
+and `ka` rises to 39% and 63%: the fixed effects can be estimated, their variability cannot. Every individual
+is assumed to have the same design.
+
+## 7. Where to go next
 
 - **After a fit.** `classify_profiles()` takes an nlmixr2 fit and says, per parameter, whether the likelihood
   profile is bounded, one-sided, flat or shallow, and whether that is a property of the model (compared with the

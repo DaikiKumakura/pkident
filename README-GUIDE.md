@@ -93,6 +93,7 @@ reference and three case studies)
    structural_identifiability()       can the parameters be determined at all?
                  │
    practical_identifiability()        how precisely, with this design?
+   population_identifiability()       and the between-subject variability?
    compare_designs()                  which design is better?
                  │
    classify_profiles()                what did an nlmixr2 fit determine?
@@ -102,7 +103,7 @@ reference and three case studies)
 |---|---|---|---|
 | Describe the model | `pkpd_model()`, `bolus_dose()`, `infusion_dose()`, `reference_model()` | a model object with outputs, doses and known quantities | rxode2 |
 | Structure | `structural_identifiability()` | `identifiable`, `combination_only`, `non_identifiable` or `unresolved` per parameter, with the identifiable combinations | symengine |
-| Design | `practical_identifiability()`, `compare_designs()`, `experiment()`, `residual_error()` | expected RSE per parameter, condition number, weakest direction | — |
+| Design | `practical_identifiability()`, `population_identifiability()`, `compare_designs()`, `experiment()`, `residual_error()` | expected RSE per parameter (and per BSV and residual variance for a population), condition number, weakest direction | — |
 | Fit | `classify_profiles()` | bounded, one-sided, flat or shallow profile per parameter, linked to the structural result | nlmixr2est, nlmixr2extra |
 | Report | `as_table()` | a data frame of any result | — |
 

@@ -61,6 +61,7 @@ reference:
     desc: How precisely a sampling design would estimate each parameter, and which added measurement would help.
     contents:
       - practical_identifiability
+      - population_identifiability
       - compare_designs
   - title: Fitted models
     desc: Whether the likelihood profiles of an nlmixr2 fit are bounded or flat.

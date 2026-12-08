@@ -35,7 +35,7 @@ classify_profiles(fit)                   # classify likelihood profiles of an ac
 - Estimation, model selection, covariate selection, clinical interpretation and dose recommendation.
 - Optimal design (the domain of PopED). The package only compares candidates supplied by the user.
 - Computing likelihood profiles (done by `nlmixr2extra::profile()`).
-- Structural identifiability of between-subject variability. Considered for v0.2.
+- Structural identifiability of between-subject variability. Considered for v0.2. (Practical identifiability of BSV from the FO population Fisher information was added after v0.1.0: `population_identifiability()`.)
 - Closed-form models (`linCmt()`). v0.1 accepts models rewritten as ODEs.
 - Proof of global identifiability. v0.1 decides **local identifiability only** and states this in every result.
 
@@ -151,6 +151,7 @@ As implemented at S7 (`compare_designs(m, candidates, values, error)`, `experime
 | `bolus_dose()`, `infusion_dose()` | Dose specifications (renamed at S7 from `bolus()` and `infusion()`, which clash with rxode2) |
 | `structural_identifiability(m, method = c("both", "lie", "sensitivity"), points = 5, seed)` | Structural identifiability |
 | `practical_identifiability(m, design, values, error, inputs, n)`, `residual_error(add, prop)` | Practical identifiability from the Fisher information |
+| `population_identifiability(m, design, values, omega, error, inputs, n)` | Practical identifiability of fixed effects, BSV variances and residual variances from the FO population Fisher information (added after v0.1.0) |
 | `classify_profiles(fit, which, grid, threshold, structural, map)` | Classification of likelihood profiles (uses nlmixr2extra) |
 | `compare_designs(m, candidates, values, error)`, `experiment()` | Comparison of candidate designs (added outputs, sampling times, dose levels) |
 | `as_table(x, what)` | Results as tibbles |
